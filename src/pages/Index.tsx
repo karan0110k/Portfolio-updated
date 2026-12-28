@@ -14,12 +14,16 @@ const navItems = [
 
 const skills = [
   {
+    category: "Cloud & Infrastructure",
+    items: ["Terraform", "Kubernetes", "Azure Pipelines", "Infrastructure as Code"],
+  },
+  {
     category: "Programming & Core CS",
-    items: ["Python","Java", "Data Structures & Algorithms(DSA)"],
+    items: ["Python", "Java", "JavaScript", "TypeScript", "Data Structures & Algorithms"],
   },
   {
     category: "Data Analysis & Machine Learning",
-    items: ["Scikit-learn", "Seaborn", "NumPy", "Matplotlib","Power-Bi","Tableau"],
+    items: ["scikit-learn", "Seaborn", "NumPy", "Matplotlib", "Power BI", "Tableau"],
   },
   {
     category: "Web Development",
@@ -31,11 +35,25 @@ const skills = [
   },
   {
     category: "Databases & Tools",
-    items: ["SQL", "MongoDB", "Git", "Tableau","Colab","FireBase"],
+    items: ["SQL", "PostgreSQL", "Prisma", "MongoDB", "Git", "Firebase"],
   },
 ];
 
 const experience = [
+  {
+    role: "Junior Cloud Platform Engineer",
+    company: "InvoiceCloud, Inc.",
+    period: "May 2026 – Present",
+    description:
+      "I work on cloud infrastructure in Hyderabad, using Terraform to define resources in code and Kubernetes to manage containerized workloads.",
+  },
+  {
+    role: "Data Analytics Job Simulation",
+    company: "Deloitte Australia via Forage",
+    period: "Jun 2025",
+    description:
+      "Classified records in Excel and built interactive Tableau dashboards for a forensic data analysis simulation.",
+  },
   {
     role: "Machine Learning Trainee",
     company: "Internshala Trainings",
@@ -44,35 +62,31 @@ const experience = [
       "Trained in core ML algorithms using Python and scikit-learn. Built and evaluated predictive models on real-world datasets, focusing on classification and regression tasks.",
   },
   {
-    role: "Data Analytics Virtual Intern",
-    company: "Deloitte Australia (Forage)",
-    period: "Jun 2025",
-    description:
-      "Completed a forensic data analysis job simulation. Used Excel to classify large datasets and created high-impact, interactive dashboards using Tableau for data visualization.",
+    role: "Data Analyst Intern",
+    company: "Unified Mentor Private Limited",
+    period: "Jun 2024 – Jul 2024",
+    description: "Used Python and SQL to explore datasets during a remote data analytics internship.",
   },
 ];
 
 const projects = [
   {
-    name: "Humint Chatbot",
-    description:
-      "An intelligent, full-stack chatbot built with the MERN stack and Gemini API, enabling rich, context-aware conversations powered by advanced LLM integration.",
-    tech: ["MERN Stack", "Gemini API", "LLMs", "REST APIs"],
-    github: "https://github.com/karan0110k/HumanInt",
+    name: "FlowBoard",
+    description: "A project board where teams can drag cards between lists, assign teammates and track checklists. I configured Azure Pipelines to build the app on changes to main.",
+    tech: ["Next.js", "Prisma", "PostgreSQL", "Azure Pipelines"],
+    github: "https://github.com/karan0110k/flowBoard",
+  },
+  {
+    name: "FinMate",
+    description: "A personal finance app for tracking expenses and budgets. I built it to follow a request from the React interface through a Flask API to JSON storage and explore LLM integration with Groq.",
+    tech: ["React", "Python", "Flask", "Groq"],
+    github: "https://github.com/karan0110k/FinMate",
   },
   {
     name: "NewsEdge AI",
-    description:
-      "A Streamlit-based Agentic AI news application that fetches, summarizes, and delivers real-time, personalized news content using sophisticated LLM agents.",
-    tech: ["Streamlit", "Agentic AI", "LLMs", "Python"],
+    description: "A news reader that summarizes articles and answers follow-up questions about their contents. I built the interface in Streamlit so readers can explore a story conversationally.",
+    tech: ["Python", "Streamlit", "LLMs"],
     github: "https://github.com/karan0110k/News-Article-agent",
-  },
-  {
-    name: "AI Interview Pro",
-    description:
-      "An Agentic AI interview assistant built on Flask that generates personalized, resume-based interview questions and evaluates responses to provide detailed feedback.",
-    tech: ["Flask", "LLMs", "Python", "NLP"],
-    github: "https://github.com/karan0110k/Ai-Interview-Pro",
   },
 ];
 
@@ -141,7 +155,7 @@ const Navbar = () => {
             </div>
             <div className="leading-tight hidden sm:block">
               <p className="text-lg font-bold text-foreground">Karan Kalra</p>
-              <p className="text-sm text-muted-foreground">AI & Web Developer</p>
+              <p className="text-sm text-muted-foreground">Cloud Platform Engineer</p>
             </div>
           </button>
           
@@ -219,7 +233,7 @@ const HeroSection = () => (
         
         <div className="inline-flex items-center rounded-2xl border border-border bg-white/5 px-5 py-2 text-sm text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10">
           <span className="mr-2 h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          Open to <span className="font-bold text-primary mx-1">AI/ML Opportunities  and</span><span className="font-bold text-primary ml-1">Projects</span>
+          Hyderabad, India
         </div>
         
         <h1 className="text-5xl font-black tracking-tight sm:text-6xl md:text-7xl leading-tight">
@@ -231,9 +245,9 @@ const HeroSection = () => (
         
       <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-muted-foreground">
   <span className="font-bold text-primary">
-    Software Engineer Intern at InvoiceCloud
+    Junior Cloud Platform Engineer at InvoiceCloud
   </span>{" "}
-  | AI & Web Developer crafting intelligent, agentic experiences with LLMs. I'm a Computer Science and Artificial Intelligence student passionate about building next-generation AI solutions.
+  · I work with Terraform and Kubernetes and build full-stack apps that put AI to practical use.
 </p>
 
         <div className="mt-6 flex flex-wrap gap-4 justify-center">
@@ -263,10 +277,10 @@ const HeroSection = () => (
 
         <div className="mt-8 flex flex-wrap gap-4 text-sm justify-center">
           <span className="info-tag flex items-center gap-2">
-            <GraduationCap className="h-4 w-4" /> B.Tech CSE (AI) @ Chitkara University • CGPA 9.29
+            <GraduationCap className="h-4 w-4" /> CSE (AI) • Chitkara University • Class of 2027
           </span>
           <span className="info-tag">
-            Agentic AI • LLM Apps • ML Models
+            Terraform • Kubernetes • Python
           </span>
         </div>
       </div>
@@ -278,24 +292,18 @@ const AboutSection = () => (
   <section id="about" className="section-padding border-b border-border/50">
     <div className="content-max-width">
       <SectionHeading>About Me</SectionHeading>
-      <p className="section-subtitle">Passionate AI developer focused on creating intelligent solutions</p>
+      <p className="section-subtitle">Cloud infrastructure and the applications that run on it</p>
       
       <div className="grid gap-8 lg:grid-cols-[1.5fr,1fr] items-start animate-stagger">
         <div className="space-y-6 text-lg text-muted-foreground">
           <p className="text-lg md:text-xl leading-relaxed">
-            I'm a <strong className="text-primary font-bold">Computer Science and Artificial Intelligence</strong> student
-            at Chitkara University (2023–2027) with an outstanding <strong className="text-primary font-bold">CGPA of 9.32</strong>. I enjoy
-            combining AI, Machine Learning, and web development to build
-            real, impactful products that solve tangible problems.
+            I work on cloud infrastructure at InvoiceCloud in Hyderabad. I’m also studying Computer Science and Engineering with a focus on Artificial Intelligence at Chitkara University (2023–2027).
           </p>
           <p className="text-lg md:text-xl leading-relaxed">
-            My interests are sharply focused on <strong className="text-primary font-bold">ML model development</strong>, <strong className="text-primary font-bold">Agentic AI</strong>
-            systems, and <strong className="text-primary font-bold">LLM-based applications</strong> that can automate workflows,
-            analyze data, and generate insights. I enjoy working end-to-end:
-            from data wrangling and model training to deployment and interface design.
+            I like following a change from a line of code to a running application. For FlowBoard, that meant building a drag-and-drop board, storing cards in PostgreSQL and setting up an automated build with Azure Pipelines.
           </p>
           <p className="font-semibold text-primary text-lg">
-            I've successfully worked on complex projects including an intelligent chatbot, an AI-powered interview assistant, and a real-time news agent. I'm always seeking opportunities to apply my technical skills in real-world settings.
+            I also build AI tools like NewsEdge AI, where readers can ask follow-up questions about a news article.
           </p>
         </div>
         
@@ -305,7 +313,7 @@ const AboutSection = () => (
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-3 p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
                 <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
-                <span className="text-sm">Ambala City, Haryana</span>
+                <span className="text-sm">Hyderabad, Telangana</span>
               </li>
               <li className="flex items-center gap-3 p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
                 <Mail className="h-4 w-4 text-primary flex-shrink-0" />
@@ -322,7 +330,7 @@ const AboutSection = () => (
             <h3 className="card-title mb-4 pb-3 border-b border-border">Academic Background</h3>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                <strong className="text-primary font-bold">B.Tech CSE (AI)</strong>, Chitkara University: <strong className="text-primary font-bold">CGPA 9.29</strong>
+                <strong className="text-primary font-bold">CSE (AI)</strong>, Chitkara University • 2023–2027
               </li>
               <li className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">Class XII (2022): 82.6%</li>
               <li className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">Class X (2020): 87.8%</li>
@@ -338,7 +346,7 @@ const SkillsSection = () => (
   <section id="skills" className="section-padding border-b border-border/50">
     <div className="content-max-width">
       <SectionHeading>Technical Stack</SectionHeading>
-      <p className="section-subtitle">Technologies and tools I use across AI, web development, and data science</p>
+      <p className="section-subtitle">Tools I use for infrastructure, software development and data analysis</p>
       
       <div className="auto-grid animate-stagger">
         {skills.map((group) => (
@@ -362,7 +370,7 @@ const ExperienceSection = () => (
   <section id="experience" className="section-padding border-b border-border/50">
     <div className="content-max-width">
       <SectionHeading>Experience</SectionHeading>
-      <p className="section-subtitle">Professional roles and the impact I delivered</p>
+      <p className="section-subtitle">Cloud engineering, data analysis and technical training</p>
       
       <div className="space-y-8 max-w-4xl mx-auto animate-stagger">
         {experience.map((exp) => (
@@ -395,7 +403,7 @@ const ProjectsSection = () => (
   <section id="projects" className="section-padding border-b border-border/50">
     <div className="content-max-width">
       <SectionHeading>Featured Projects</SectionHeading>
-      <p className="section-subtitle">Selected works showcasing agentic AI, full-stack development, and data applications</p>
+      <p className="section-subtitle">Project planning, personal finance and news analysis</p>
       
       <div className="auto-grid animate-stagger">
         {projects.map((project) => (
@@ -458,13 +466,13 @@ const ContactSection = () => (
   <section id="contact" className="section-padding">
     <div className="content-max-width">
       <SectionHeading>Get In Touch</SectionHeading>
-      <p className="section-subtitle">Reach out for internships, projects, or research collaborations in AI/ML</p>
+      <p className="section-subtitle">Have a project in mind?</p>
       
       <div className="contact-grid max-w-6xl mx-auto animate-stagger">
         <Card>
           <h3 className="card-title mb-6">Let's Connect and Collaborate</h3>
           <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
-            I'm actively seeking <span className="font-bold text-primary">Internships</span> for the upcoming term, freelance projects, and research collaborations in AI/ML. Whether you have a challenging project or just want to discuss Agentic AI, feel free to reach out.
+            I enjoy comparing notes on cloud infrastructure, developer workflows and AI applications. If you’re working on something similar, send me a message on LinkedIn or drop me an email.
           </p>
 
           <div className="space-y-6 text-base text-foreground">
@@ -508,27 +516,27 @@ const ContactSection = () => (
         </Card>
 
         <Card>
-          <h3 className="card-title mb-6">My Value Proposition</h3>
+          <h3 className="card-title mb-6">What I work with</h3>
           <ul className="space-y-4 text-base text-muted-foreground">
             <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
               <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Strong academic foundation in AI & ML (CGPA 9.32)</span>
+              <span>Cloud infrastructure with Terraform and Kubernetes</span>
             </li>
             <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
               <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Hands-on experience with LLMs, Gemini API, and building Agentic AI systems</span>
+              <span>Automated builds with Azure Pipelines</span>
             </li>
             <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
               <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Full-stack competency: MERN, Flask/Node, and modern frontend (React/Next)</span>
+              <span>Full-stack development with React, Next.js and Flask</span>
             </li>
             <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
               <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Proven track record in hackathons, research publications, and technical competitions</span>
+              <span>Data analysis with Python, SQL and Tableau</span>
             </li>
             <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
               <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Self-starter, quick learner, and highly adaptable to new technologies</span>
+              <span>LLM applications with Streamlit and Groq</span>
             </li>
           </ul>
         </Card>
