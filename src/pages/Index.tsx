@@ -1,601 +1,184 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { Github, Linkedin, Mail, Smartphone, MapPin, GraduationCap, ExternalLink, Menu, X } from "lucide-react";
-import profileImage from "@/assets/profilee.jpg";
+import { useState } from "react";
+import { Github, Linkedin, Mail, ArrowUpRight, ArrowDown, ArrowUp, GitBranch, Boxes, Network, ShieldCheck, Layers, Plus, MapPin } from "lucide-react";
+import portrait from "@/assets/profilee.jpg";
 
-// --- Data Definitions ---
-const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#contact", label: "Contact" },
+const github = "https://github.com/karan0110k";
+const linkedin = "https://www.linkedin.com/in/karan-kalra-401699201/";
+const email = "karankalra428@gmail.com";
+
+const stages = [
+  { icon: GitBranch, label: "Build", tools: "Azure DevOps · GitVersion", text: "I configure the build pipeline using shared Azure DevOps templates, set up versioning with GitVersion and integrate SonarQube checks before deployment." },
+  { icon: Boxes, label: "Deploy", tools: "Helm · Kubernetes", text: "I configure Helm values for each environment and workload. A web service needs a running deployment, while a scheduled task needs a Kubernetes CronJob and a schedule." },
+  { icon: Network, label: "Route", tools: "kgateway · DNS", text: "For web interfaces and APIs, I configure gateway routes so requests reach the right Kubernetes service. Background workers and scheduled jobs follow a different path without a public web route." },
+  { icon: Layers, label: "Roll out", tools: "Development → Production", text: "I take the release through each environment, checking the Helm release status and revision history when a rollout stalls. I trace failures back to the build, deployment configuration or Azure access permissions." },
 ];
 
-const skills = [
-  {
-    category: "Cloud & Infrastructure",
-    items: ["Terraform", "Kubernetes", "Azure Pipelines", "Infrastructure as Code"],
-  },
-  {
-    category: "Programming & Core CS",
-    items: ["Python", "Java", "JavaScript", "TypeScript", "Data Structures & Algorithms"],
-  },
-  {
-    category: "Data Analysis & Machine Learning",
-    items: ["scikit-learn", "Seaborn", "NumPy", "Matplotlib", "Power BI", "Tableau"],
-  },
-  {
-    category: "Web Development",
-    items: ["React.js", "Node.js", "Express","Flask", "Next.js", "Tailwind CSS"],
-  },
-  {
-    category: "AI & LLMs",
-    items: ["Agentic AI", "Prompt Engineering", "LLM Integration", "Model Development"],
-  },
-  {
-    category: "Databases & Tools",
-    items: ["SQL", "PostgreSQL", "Prisma", "MongoDB", "Git", "Firebase"],
-  },
+const work = [
+  ["Secrets at runtime", "I helped move secret retrieval out of the deployment pipeline. Applications now read secrets from Azure Key Vault at runtime. I also handle key rotation, managed identities and role-based access.", "Key Vault · Managed identities · RBAC"],
+  ["Gateway migration", "I migrated payment application routes to kgateway and contributed to retiring NGINX. I also configure Kong routes and troubleshoot how DNS and gateway rules direct requests to services.", "kgateway · Kong · DNS"],
+  ["Reliability and recovery", "I worked on an Azure DevOps pipeline for restarting AKS pods and took part in disaster recovery testing. I also supported the Contrast agent rollout and key rotation across applications.", "AKS · Azure DevOps · Contrast"],
+  ["Azure infrastructure", "I use Terraform in shared landing zones and work with application teams on environment sizing, storage access, Cosmos DB containers and Azure DevOps variable groups.", "Terraform · Cosmos DB · Azure Storage"],
 ];
 
-const experience = [
-  {
-    role: "Junior Cloud Platform Engineer",
-    company: "InvoiceCloud, Inc.",
-    period: "May 2026 – Present",
-    description:
-      "I work on cloud infrastructure in Hyderabad, using Terraform to define resources in code and Kubernetes to manage containerized workloads.",
-  },
-  {
-    role: "Data Analytics Job Simulation",
-    company: "Deloitte Australia via Forage",
-    period: "Jun 2025",
-    description:
-      "Classified records in Excel and built interactive Tableau dashboards for a forensic data analysis simulation.",
-  },
-  {
-    role: "Machine Learning Trainee",
-    company: "Internshala Trainings",
-    period: "Jun 2024 – Aug 2024",
-    description:
-      "Trained in core ML algorithms using Python and scikit-learn. Built and evaluated predictive models on real-world datasets, focusing on classification and regression tasks.",
-  },
-  {
-    role: "Data Analyst Intern",
-    company: "Unified Mentor Private Limited",
-    period: "Jun 2024 – Jul 2024",
-    description: "Used Python and SQL to explore datasets during a remote data analytics internship.",
-  },
+const notes = [
+  ["Helm", "A deployment failed because of a space in an image tag", "I traced a Helm argument error to a stray space in the image tag passed by the pipeline. The key was to inspect the final argument after variable expansion. I use helm status and helm history to check which release revision actually reached the cluster."],
+  ["Azure", "A pipeline couldn’t look up a managed identity", "The failure happened when the pipeline tried to read a managed identity. I traced it to Azure permissions. For this kind of error, I check which identity is making the request, what operation Azure denied and where the role assignment applies."],
 ];
 
 const projects = [
-  {
-    name: "FlowBoard",
-    description: "A project board where teams can drag cards between lists, assign teammates and track checklists. I configured Azure Pipelines to build the app on changes to main.",
-    tech: ["Next.js", "Prisma", "PostgreSQL", "Azure Pipelines"],
-    github: "https://github.com/karan0110k/flowBoard",
-  },
-  {
-    name: "FinMate",
-    description: "A personal finance app for tracking expenses and budgets. I built it to follow a request from the React interface through a Flask API to JSON storage and explore LLM integration with Groq.",
-    tech: ["React", "Python", "Flask", "Groq"],
-    github: "https://github.com/karan0110k/FinMate",
-  },
-  {
-    name: "NewsEdge AI",
-    description: "A news reader that summarizes articles and answers follow-up questions about their contents. I built the interface in Streamlit so readers can explore a story conversationally.",
-    tech: ["Python", "Streamlit", "LLMs"],
-    github: "https://github.com/karan0110k/News-Article-agent",
-  },
+  ["FlowBoard", "A drag-and-drop planning board backed by PostgreSQL. Azure Pipelines builds the Next.js app on changes to the main branch.", "flowBoard"],
+  ["FinMate", "A personal finance app for tracking budgets and expenses. I use it to explore how a React frontend, Flask API and language model fit together.", "FinMate"],
+  ["NewsEdge AI", "A Streamlit news reader that summarizes articles and lets readers ask follow-up questions about the text.", "News-Article-agent"],
 ];
 
-const achievements = [
-  "Research Paper Publication in CRC Book Press on Privacy Preservation in Healthcare using ML.",
-  "2nd Position in AI Create 3.0 for developing a custom prompt and training an AI image generation model.",
-  "Finalist at International Conference on Quality Assurance in Higher Education.",
-  "Selected among the Top 10 teams at Chitkara University for the SAP Hackathon for an innovative mouse pointer analysis approach.",
-];
+const styles = `
+.kk{--mint:#75f0cb;--line:#273646;--muted:#b0c0cf;background:#08111c;color:#f2f7fc;font:16px/1.65 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.kk .wrap{width:min(1136px,90%);margin:auto}
+.kk :is(header,nav,a,button,.row,summary,.links,.by){display:flex;align-items:center;gap:12px}
+.kk :is(header,.row,summary){justify-content:space-between}
+.kk header{padding:21px 0;border-bottom:1px solid var(--line);font-weight:600}
+.kk header img{width:40px;height:40px;object-fit:cover;border-radius:50%;border:1px solid #496174}
+.kk nav,.kk .links{gap:25px;font-size:14px;flex-wrap:wrap}
+.kk a{width:fit-content;text-decoration:none;transition:color .18s}
+.kk a:hover,.kk summary:hover,.kk .accent{color:var(--mint)}
+.kk :focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.kk .intro{background:radial-gradient(ellipse at 78% 40%,#12344a80,transparent 52%),linear-gradient(#22394b38 1px,transparent 1px),linear-gradient(90deg,#22394b38 1px,transparent 1px);background-size:auto,54px 54px,54px 54px}
+.kk .hero{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:6%;padding:clamp(54px,7vw,110px) 0}
+.kk .label,.kk small,.kk .tech{font:500 13px/1.6 'JetBrains Mono',monospace;color:var(--mint)}
+.kk .label{text-transform:uppercase;letter-spacing:.11em;font-size:12px}
+.kk h1,.kk h2,.kk h3{font-weight:650;letter-spacing:-.045em;line-height:1.13;text-wrap:balance}
+.kk h1{font-size:clamp(48px,6.5vw,88px);margin:17px 0 14px;letter-spacing:-.065em}
+.kk h2{font-size:clamp(31px,4vw,50px);margin:12px 0 32px}
+.kk h3{font-size:23px;letter-spacing:-.025em}
+.kk p{color:var(--muted);margin:14px 0 20px;max-width:65ch}
+.kk .lead{font-size:clamp(17px,1.5vw,20px);margin:24px 0 30px;max-width:48ch}
+.kk .cta{background:var(--mint);color:#071d22;border-radius:8px;padding:13px 18px;font-weight:700}
+.kk .cta:hover{background:#bafbe9;color:#071d22}
+.kk .panel{padding:26px;border:1px solid #33465b;border-radius:20px;background:#0d1928;box-shadow:0 24px 50px #0003}
+.kk .panel h3{margin:8px 0 22px}
+.kk .panel button{width:100%;position:relative;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:#101f30;font-weight:600;text-align:left}
+.kk .panel button+button:before{content:'';position:absolute;left:23px;top:-13px;height:12px;border-left:1px solid #67928c}
+.kk button[aria-pressed=true],.kk .panel button:hover{border-color:var(--mint);background:#10302f;color:var(--mint)}
+.kk small{margin-left:auto;color:var(--muted);font-size:12px}
+.kk .panel p{font-size:14px;margin:18px 0 0;min-height:7em}
+.kk section,.kk footer{border-top:1px solid var(--line);padding:clamp(52px,6vw,88px) 0}
+.kk .grid2,.kk .grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kk .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kk article{display:flex;flex-direction:column;background:#0e1a29;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.4vw,32px)}
+.kk article .tech{margin-top:auto;font-size:12px}
+.kk article svg{color:var(--mint);margin-bottom:23px}
+.kk summary{cursor:pointer;list-style:none;font-size:19px;font-weight:550;padding:24px 0;justify-content:flex-start}
+.kk summary::-webkit-details-marker{display:none}
+.kk summary .tech{min-width:85px}
+.kk summary svg{margin-left:auto;flex-shrink:0}
+.kk details[open] svg{transform:rotate(45deg)}
+.kk details{border-top:1px solid var(--line)}
+.kk details p{margin:0 0 28px 97px;max-width:75ch}
+.kk .muted{color:var(--muted);font-size:14px}
+.kk .by{flex-wrap:wrap;margin-top:32px}
+.kk footer{background:#0d1a28}
+.kk footer .links{margin:30px 0 48px}
+@media(max-width:920px){.kk .hero{grid-template-columns:1fr;gap:40px}.kk .grid3{grid-template-columns:1fr}.kk .panel p{min-height:5em}.kk .lead{max-width:60ch}.kk nav{gap:15px}}
+@media(max-width:680px){.kk .grid2{grid-template-columns:1fr}.kk header{flex-wrap:wrap}.kk nav{width:100%;justify-content:space-between;font-size:13px;gap:6px}.kk .panel{padding:18px}.kk .panel button{display:grid;grid-template-columns:24px 1fr;gap:1px 9px;padding:10px 12px}.kk button svg{grid-row:span 2}.kk small{margin-left:0;font-size:11px}.kk .links{gap:16px}.kk summary{font-size:17px;flex-wrap:wrap}.kk summary .tech{width:100%}.kk summary span:nth-child(2){width:82%}.kk details p{margin-left:0}.kk .row{flex-wrap:wrap}.kk .by{gap:7px}.kk .panel p{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+`;
 
-// --- Reusable Components ---
+const icons = [ShieldCheck, Network, Layers, Boxes];
 
-const SectionHeading = ({ children }: { children: ReactNode }) => (
-  <h2 className="section-title text-center">{children}</h2>
-);
-
-const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`glass-card ${className}`}>{children}</div>
-);
-
-const SkillTag = ({ children }: { children: ReactNode }) => (
-  <span className="skill-tag">{children}</span>
-);
-
-// --- Sections ---
-
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const winScroll = document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      setScrollProgress(scrolled);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = (href: string) => {
-    setIsMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
-  };
-
+export default function Index() {
+  const [stage, setStage] = useState(0);
   return (
-    <>
-      <div 
-        className="scroll-progress" 
-        style={{ "--scroll-progress": `${scrollProgress}%` } as React.CSSProperties}
-      />
-      <header className="navbar-blur">
-        <div className="content-max-width flex items-center justify-between py-5">
-          <button 
-            onClick={() => handleNavClick("#hero")} 
-            className="flex items-center gap-4 group cursor-pointer"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary/80 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
-              <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-portfolio-surface text-lg font-black text-primary border border-border">
-                KK
-              </span>
+    <div className="kk" id="top">
+      <style>{styles}</style>
+      <header className="wrap">
+        <a href="#top"><img src={portrait} alt="" /> Karan Kalra</a>
+        <nav aria-label="Portfolio">
+          <a href="#experience">Experience</a><a href="#notes">Field notes</a>
+          <a href="#projects">Projects</a><a href="#contact" className="accent">Contact</a>
+        </nav>
+      </header>
+      <main>
+        <div className="intro">
+          <div className="wrap hero">
+            <div>
+              <div className="label">Azure / Kubernetes / DevOps</div>
+              <h1>Karan Kalra<span className="accent">.</span></h1>
+              <h3>Junior Cloud Platform Engineer <span className="accent">at InvoiceCloud</span></h3>
+              <p className="lead">I take payment applications from their first build to production on Azure Kubernetes Service (AKS). I build pipelines, configure Helm releases and route traffic to the services that handle it.</p>
+              <div className="links">
+                <a className="cta" href="#experience">Explore my work <ArrowDown size={16}/></a>
+                <a href={github} aria-label="GitHub profile"><Github size={21}/></a>
+                <a href={linkedin} aria-label="LinkedIn profile"><Linkedin size={21}/></a>
+              </div>
+              <div className="by muted"><MapPin size={16}/> Hyderabad, India</div>
             </div>
-            <div className="leading-tight hidden sm:block">
-              <p className="text-lg font-bold text-foreground">Karan Kalra</p>
-              <p className="text-sm text-muted-foreground">Cloud Platform Engineer</p>
-            </div>
-          </button>
-          
-          <nav className="hidden gap-2 text-sm md:flex" aria-label="Primary">
-            {navItems.map((item) => (
-              <button 
-                key={item.href} 
-                onClick={() => handleNavClick(item.href)}
-                className="nav-item"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <button 
-              onClick={() => handleNavClick("#contact")} 
-              className="btn-primary hidden sm:inline-flex"
-            >
-              Let's talk
-            </button>
-            
-            <button 
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-xl hover:bg-white/5 transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl">
-            <nav className="content-max-width py-4 flex flex-col gap-2">
-              {navItems.map((item) => (
-                <button
-                  key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  className="nav-item text-left"
-                >
-                  {item.label}
+            <aside className="panel" aria-label="Interactive AKS workflow">
+              <div className="label">Select a stage</div>
+              <h3>How I onboard an app to AKS</h3>
+              {stages.map(({icon: Icon, label, tools}, i) => (
+                <button key={label} type="button" aria-pressed={stage === i} aria-controls="stage-detail" onClick={() => setStage(i)}>
+                  <Icon size={20}/>{label}<small>{tools}</small>
                 </button>
               ))}
-              <button 
-                onClick={() => handleNavClick("#contact")} 
-                className="btn-primary mt-4"
-              >
-                Let's talk
-              </button>
-            </nav>
+              <p id="stage-detail" aria-live="polite">{stages[stage].text}</p>
+            </aside>
           </div>
-        )}
-      </header>
-    </>
-  );
-};
-
-const HeroSection = () => (
-  <section id="hero" className="section-padding border-b border-border/50 relative overflow-hidden min-h-screen flex items-center">
-    <div className="hero-gradient absolute inset-0 pointer-events-none"></div>
-    <div className="content-max-width flex flex-col items-center gap-12 relative z-10 w-full">
-      <div className="flex-1 space-y-8 text-center max-w-4xl">
-        {/* Profile Image */}
-        <div className="profile-float-frame group mx-auto">
-          <img
-            src={profileImage}
-            alt="Karan Kalra"
-            className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/10 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-3xl"></div>
         </div>
-        
-        <div className="inline-flex items-center rounded-2xl border border-border bg-white/5 px-5 py-2 text-sm text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10">
-          <span className="mr-2 h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          Hyderabad, India
-        </div>
-        
-        <h1 className="text-5xl font-black tracking-tight sm:text-6xl md:text-7xl leading-tight">
-          Hi, I'm{" "}
-          <span className="glow-text animate-float">
-            Karan Kalra
-          </span>
-        </h1>
-        
-      <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-muted-foreground">
-  <span className="font-bold text-primary">
-    Junior Cloud Platform Engineer at InvoiceCloud
-  </span>{" "}
-  · I work with Terraform and Kubernetes and build full-stack apps that put AI to practical use.
-</p>
-
-        <div className="mt-6 flex flex-wrap gap-4 justify-center">
-          <a
-            href="https://github.com/karan0110k"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary flex items-center gap-3"
-          >
-            <Github className="h-5 w-5" /> GitHub
-          </a>
-          <a
-            href="https://linkedin.com/in/karan-kalra-401699201"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary flex items-center gap-3"
-          >
-            <Linkedin className="h-5 w-5" /> LinkedIn
-          </a>
-          <a
-            href="#contact"
-            className="btn-outline flex items-center gap-3"
-          >
-            Contact Me
-          </a>
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-4 text-sm justify-center">
-          <span className="info-tag flex items-center gap-2">
-            <GraduationCap className="h-4 w-4" /> CSE (AI) • Chitkara University • Class of 2027
-          </span>
-          <span className="info-tag">
-            Terraform • Kubernetes • Python
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-const AboutSection = () => (
-  <section id="about" className="section-padding border-b border-border/50">
-    <div className="content-max-width">
-      <SectionHeading>About Me</SectionHeading>
-      <p className="section-subtitle">Cloud infrastructure and the applications that run on it</p>
-      
-      <div className="grid gap-8 lg:grid-cols-[1.5fr,1fr] items-start animate-stagger">
-        <div className="space-y-6 text-lg text-muted-foreground">
-          <p className="text-lg md:text-xl leading-relaxed">
-            I work on cloud infrastructure at InvoiceCloud in Hyderabad. I’m also studying Computer Science and Engineering with a focus on Artificial Intelligence at Chitkara University (2023–2027).
-          </p>
-          <p className="text-lg md:text-xl leading-relaxed">
-            I like following a change from a line of code to a running application. For FlowBoard, that meant building a drag-and-drop board, storing cards in PostgreSQL and setting up an automated build with Azure Pipelines.
-          </p>
-          <p className="font-semibold text-primary text-lg">
-            I also build AI tools like NewsEdge AI, where readers can ask follow-up questions about a news article.
-          </p>
-        </div>
-        
-        <div className="space-y-6">
-          <Card>
-            <h3 className="card-title mb-4 pb-3 border-b border-border">Quick Info</h3>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-3 p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
-                <span className="text-sm">Hyderabad, Telangana</span>
-              </li>
-              <li className="flex items-center gap-3 p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                <Mail className="h-4 w-4 text-primary flex-shrink-0" />
-                <a href="mailto:karankalra428@gmail.com" className="hover:text-primary transition text-sm break-all">karankalra428@gmail.com</a>
-              </li>
-              <li className="flex items-center gap-3 p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                <Smartphone className="h-4 w-4 text-primary flex-shrink-0" />
-                <span className="text-sm">+91-8307130350</span>
-              </li>
-            </ul>
-          </Card>
-          
-          <Card>
-            <h3 className="card-title mb-4 pb-3 border-b border-border">Academic Background</h3>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">
-                <strong className="text-primary font-bold">CSE (AI)</strong>, Chitkara University • 2023–2027
-              </li>
-              <li className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">Class XII (2022): 82.6%</li>
-              <li className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-all">Class X (2020): 87.8%</li>
-            </ul>
-          </Card>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-const SkillsSection = () => (
-  <section id="skills" className="section-padding border-b border-border/50">
-    <div className="content-max-width">
-      <SectionHeading>Technical Stack</SectionHeading>
-      <p className="section-subtitle">Tools I use for infrastructure, software development and data analysis</p>
-      
-      <div className="auto-grid animate-stagger">
-        {skills.map((group) => (
-          <Card key={group.category} className="h-full flex flex-col group">
-            <h3 className="card-title mb-6 pb-4 border-b border-border group-hover:border-primary/50 transition-all">
-              {group.category}
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {group.items.map((item) => (
-                <SkillTag key={item}>{item}</SkillTag>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const ExperienceSection = () => (
-  <section id="experience" className="section-padding border-b border-border/50">
-    <div className="content-max-width">
-      <SectionHeading>Experience</SectionHeading>
-      <p className="section-subtitle">Cloud engineering, data analysis and technical training</p>
-      
-      <div className="space-y-8 max-w-4xl mx-auto animate-stagger">
-        {experience.map((exp) => (
-          <Card key={exp.role} className="timeline-card group">
-            <span className="timeline-dot" />
-            <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-4">
-              <div>
-                <p className="eyebrow font-semibold tracking-widest">
-                  {exp.company}
-                </p>
-                <h3 className="mt-2 text-xl font-bold text-foreground">
-                  {exp.role}
-                </h3>
-              </div>
-              <span className="text-sm font-semibold text-muted-foreground flex-shrink-0 bg-white/5 px-4 py-2 rounded-2xl">
-                {exp.period}
-              </span>
-            </div>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              {exp.description}
-            </p>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const ProjectsSection = () => (
-  <section id="projects" className="section-padding border-b border-border/50">
-    <div className="content-max-width">
-      <SectionHeading>Featured Projects</SectionHeading>
-      <p className="section-subtitle">Project planning, personal finance and news analysis</p>
-      
-      <div className="auto-grid animate-stagger">
-        {projects.map((project) => (
-          <Card key={project.name} className="flex flex-col h-full group">
-            <div className="flex items-start justify-between mb-4">
-              <h3 className="card-title flex-1">{project.name}</h3>
-              <ExternalLink className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-all flex-shrink-0" />
-            </div>
-            
-            <p className="mt-4 flex-grow text-base leading-relaxed text-muted-foreground">
-              {project.description}
-            </p>
-            
-            <div className="mt-6 flex flex-wrap gap-3">
-              {project.tech.map((tech) => (
-                <SkillTag key={tech}>{tech}</SkillTag>
-              ))}
-            </div>
-            
-            <div className="mt-6 pt-4 border-t border-border">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80 transition-all group-hover:gap-3"
-              >
-                <Github className="h-4 w-4" /> View Source Code
-              </a>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const AchievementsSection = () => (
-  <section id="achievements" className="section-padding border-b border-border/50">
-    <div className="content-max-width">
-      <SectionHeading>Achievements & Recognition</SectionHeading>
-      <p className="section-subtitle">Highlights from competitions, publications, and academic conferences</p>
-      
-      <Card className="max-w-4xl mx-auto animate-fade-in-up">
-        <ul className="space-y-6 text-base text-muted-foreground">
-          {achievements.map((item, idx) => (
-            <li key={idx} className="flex gap-4 group hover:translate-x-2 transition-transform">
-              <div className="flex-shrink-0">
-                <div className="h-3 w-3 rounded-full bg-gradient-to-r from-primary to-primary/80 mt-2 shadow-lg shadow-primary/50 group-hover:scale-125 transition-transform"></div>
-              </div>
-              <span className="flex-1 group-hover:text-foreground transition-colors">{item}</span>
-            </li>
+        <section id="experience" className="wrap">
+          <div className="label">Experience / InvoiceCloud</div>
+          <h2>Cloud platform engineering</h2>
+          <p className="lead">I joined InvoiceCloud in May 2026 and moved to the Cloud Platform team in June. I onboard web interfaces, services, background workers and scheduled jobs to AKS. I also support teams running those workloads in production.</p>
+          <div className="grid2">
+            {work.map(([heading, text, tools], i) => {
+              const Icon = icons[i];
+              return <article key={heading}><Icon size={26}/><h3>{heading}</h3><p>{text}</p><div className="tech">{tools}</div></article>;
+            })}
+          </div>
+        </section>
+        <section id="notes" className="wrap">
+          <div className="label">Field notes</div>
+          <h2>Debugging deployment failures</h2>
+          {notes.map(([tool, heading, text]) => (
+            <details key={tool}>
+              <summary><span className="tech">{tool}</span><span>{heading}</span><Plus size={20}/></summary>
+              <p>{text}</p>
+            </details>
           ))}
-        </ul>
-      </Card>
-    </div>
-  </section>
-);
-
-const ContactSection = () => (
-  <section id="contact" className="section-padding">
-    <div className="content-max-width">
-      <SectionHeading>Get In Touch</SectionHeading>
-      <p className="section-subtitle">Have a project in mind?</p>
-      
-      <div className="contact-grid max-w-6xl mx-auto animate-stagger">
-        <Card>
-          <h3 className="card-title mb-6">Let's Connect and Collaborate</h3>
-          <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
-            I enjoy comparing notes on cloud infrastructure, developer workflows and AI applications. If you’re working on something similar, send me a message on LinkedIn or drop me an email.
-          </p>
-
-          <div className="space-y-6 text-base text-foreground">
-            <div className="p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <p className="eyebrow mb-2">Email Address</p>
-              <a href="mailto:karankalra428@gmail.com" className="text-lg text-primary hover:text-primary/80 transition flex items-center gap-3 group break-all">
-                <Mail className="h-5 w-5 flex-shrink-0" /> 
-                <span className="group-hover:underline">karankalra428@gmail.com</span>
-              </a>
-            </div>
-            
-            <div className="p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <p className="eyebrow mb-2">Phone Number</p>
-              <p className="text-lg text-foreground flex items-center gap-3">
-                <Smartphone className="h-5 w-5" /> +91-8307130350
-              </p>
-            </div>
-            
-            <div className="p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <p className="eyebrow mb-2">Digital Presence</p>
-              <div className="mt-3 flex flex-wrap gap-4">
-                <a
-                  href="https://github.com/karan0110k"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                >
-                  <Github className="h-5 w-5" /> GitHub
-                </a>
-                <a
-                  href="https://linkedin.com/in/karan-kalra-401699201"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                >
-                  <Linkedin className="h-5 w-5" /> LinkedIn
-                </a>
-              </div>
-            </div>
+        </section>
+        <section id="projects" className="wrap">
+          <div className="label">Personal projects / GitHub</div>
+          <h2>What I build outside work</h2>
+          <div className="grid3">
+            {projects.map(([name, text, repo]) => (
+              <article key={name}>
+                <h3>{name}</h3><p>{text}</p>
+                <a className="tech" href={github + "/" + repo} aria-label={"View " + name + " on GitHub"}>View source <ArrowUpRight size={16} style={{margin:0}}/></a>
+              </article>
+            ))}
           </div>
-        </Card>
-
-        <Card>
-          <h3 className="card-title mb-6">What I work with</h3>
-          <ul className="space-y-4 text-base text-muted-foreground">
-            <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Cloud infrastructure with Terraform and Kubernetes</span>
-            </li>
-            <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Automated builds with Azure Pipelines</span>
-            </li>
-            <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Full-stack development with React, Next.js and Flask</span>
-            </li>
-            <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>Data analysis with Python, SQL and Tableau</span>
-            </li>
-            <li className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition-all">
-              <span className="text-primary font-bold text-lg mt-0.5 flex-shrink-0">✓</span>
-              <span>LLM applications with Streamlit and Groq</span>
-            </li>
-          </ul>
-        </Card>
-      </div>
+        </section>
+        <section className="wrap grid2" id="about">
+          <div><div className="label">Background</div><h2>From AI to infrastructure</h2></div>
+          <div>
+            <h3>Chitkara University</h3>
+            <p>Computer Science and Engineering, Artificial Intelligence specialization · Class of 2027</p>
+            <p>My earlier work included a data analytics internship at Unified Mentor and research on privacy in healthcare machine learning. Today I focus on how teams ship and operate the applications they build.</p>
+          </div>
+        </section>
+      </main>
+      <footer id="contact">
+        <div className="wrap">
+          <div className="label">Contact</div>
+          <h2>Let’s talk infrastructure.</h2>
+          <p>Working on AKS onboarding, Azure automation or a tricky deployment? I’d love to compare notes.</p>
+          <div className="links">
+            <a href={"mailto:" + email} className="accent"><Mail size={18}/>{email}</a>
+            <a href={linkedin}><Linkedin size={18}/> LinkedIn</a>
+            <a href={github}><Github size={18}/> GitHub</a>
+          </div>
+          <div className="row muted">© {new Date().getFullYear()} Karan Kalra<a href="#top">Back to top <ArrowUp size={15}/></a></div>
+        </div>
+      </footer>
     </div>
-  </section>
-);
-
-const Footer = () => (
-  <footer className="footer">
-    <p className="text-base">
-        Karan Kalra. All rights reserved.
-    </p>
-  </footer>
-);
-
-const BackToTop = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 500);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  if (!isVisible) return null;
-
-  return (
-    <button 
-      className="back-to-top"
-      onClick={scrollToTop}
-      aria-label="Back to top"
-    >
-      ↑
-    </button>
-  );
-};
-
-// --- Main Component ---
-export default function Index() {
-  return (
-    <main className="min-h-screen bg-background text-foreground relative">
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <AchievementsSection />
-      <ContactSection />
-      <Footer />
-      <BackToTop />
-    </main>
   );
 }
