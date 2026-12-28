@@ -121,7 +121,7 @@ export default function Index() {
             <div>
               <h1>Karan Kalra<span className="accent">.</span></h1>
               <h3>Cloud Platform Engineer <span className="accent">at InvoiceCloud</span></h3>
-              <p className="lead">I build the pipelines and infrastructure that run payment applications on Azure. My work spans AKS onboarding, release automation and cloud security.</p>
+              <p className="lead">I manage Azure infrastructure with Terraform and automate Kubernetes deployments. When teams had to restart pods manually, I built an Azure DevOps pipeline to handle rolling restarts after approval.</p>
               <div className="links">
                 <a className="cta" href="#experience">Explore my work <ArrowDown size={16}/></a>
                 <a href={github} aria-label="GitHub profile"><Github size={21}/></a>
