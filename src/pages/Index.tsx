@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Github, Linkedin, Mail, ArrowUpRight, ArrowDown, ArrowUp, GitBranch, Boxes, Network, ShieldCheck, Layers, Plus, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUpRight, ArrowDown, ArrowUp, GitBranch, Boxes, Network, ShieldCheck, Layers, MapPin } from "lucide-react";
 import portrait from "@/assets/profilee.jpg";
 
 const github = "https://github.com/karan0110k";
@@ -10,25 +10,19 @@ const stages = [
   { icon: GitBranch, label: "Build", tools: "Azure DevOps · GitVersion", text: "I configure the build pipeline using shared Azure DevOps templates, set up versioning with GitVersion and integrate SonarQube checks before deployment." },
   { icon: Boxes, label: "Deploy", tools: "Helm · Kubernetes", text: "I configure Helm values for each environment and workload. A web service needs a running deployment, while a scheduled task needs a Kubernetes CronJob and a schedule." },
   { icon: Network, label: "Route", tools: "kgateway · DNS", text: "For web interfaces and APIs, I configure gateway routes so requests reach the right Kubernetes service. Background workers and scheduled jobs follow a different path without a public web route." },
-  { icon: Layers, label: "Roll out", tools: "Development → Production", text: "I take the release through each environment, checking the Helm release status and revision history when a rollout stalls. I trace failures back to the build, deployment configuration or Azure access permissions." },
+  { icon: Layers, label: "Roll out", tools: "Development → Production", text: "I take the release through each environment, checking the Helm release status and revision history to verify what is running in each cluster." },
 ];
 
 const work = [
-  ["Secrets at runtime", "I helped move secret retrieval out of the deployment pipeline. Applications now read secrets from Azure Key Vault at runtime. I also handle key rotation, managed identities and role-based access.", "Key Vault · Managed identities · RBAC"],
-  ["Gateway migration", "I migrated payment application routes to kgateway and contributed to retiring NGINX. I also configure Kong routes and troubleshoot how DNS and gateway rules direct requests to services.", "kgateway · Kong · DNS"],
-  ["Reliability and recovery", "I worked on an Azure DevOps pipeline for restarting AKS pods and took part in disaster recovery testing. I also supported the Contrast agent rollout and key rotation across applications.", "AKS · Azure DevOps · Contrast"],
-  ["Azure infrastructure", "I use Terraform in shared landing zones and work with application teams on environment sizing, storage access, Cosmos DB containers and Azure DevOps variable groups.", "Terraform · Cosmos DB · Azure Storage"],
-];
-
-const notes = [
-  ["Helm", "A deployment failed because of a space in an image tag", "I traced a Helm argument error to a stray space in the image tag passed by the pipeline. The key was to inspect the final argument after variable expansion. I use helm status and helm history to check which release revision actually reached the cluster."],
-  ["Azure", "A pipeline couldn’t look up a managed identity", "The failure happened when the pipeline tried to read a managed identity. I traced it to Azure permissions. For this kind of error, I check which identity is making the request, what operation Azure denied and where the role assignment applies."],
+  ["Contrast Security", "I helped roll out Contrast Security agents across applications, rotated agent keys and checked compliance during deployments.", "Contrast Security · Key rotation"],
+  ["Gateway migration", "I migrated payment services to kgateway, configured Kong routes and helped retire NGINX. I also troubleshoot DNS and routing issues between gateways and services.", "kgateway · Kong · DNS"],
+  ["Runtime secrets", "I moved secret retrieval from deployment time to runtime. Applications now fetch secrets from Azure Key Vault. I also manage identity permissions and role assignments.", "Key Vault · Managed identities · RBAC"],
+  ["Infrastructure and recovery", "I update shared Azure landing zones with Terraform, configure storage access and Cosmos DB containers, and support disaster recovery tests. I also evaluated Azure Managed Redis migration options.", "Terraform · Azure Storage · Cosmos DB"],
 ];
 
 const projects = [
   ["FlowBoard", "A drag-and-drop planning board backed by PostgreSQL. Azure Pipelines builds the Next.js app on changes to the main branch.", "flowBoard"],
   ["FinMate", "A personal finance app for tracking budgets and expenses. I use it to explore how a React frontend, Flask API and language model fit together.", "FinMate"],
-  ["NewsEdge AI", "A Streamlit news reader that summarizes articles and lets readers ask follow-up questions about the text.", "News-Article-agent"],
 ];
 
 const styles = `
@@ -37,7 +31,7 @@ const styles = `
 .kk :is(header,nav,a,button,.row,summary,.links,.by){display:flex;align-items:center;gap:12px}
 .kk :is(header,.row,summary){justify-content:space-between}
 .kk header{padding:21px 0;border-bottom:1px solid var(--line);font-weight:600}
-.kk header img{width:40px;height:40px;object-fit:cover;border-radius:50%;border:1px solid #496174}
+
 .kk nav,.kk .links{gap:25px;font-size:14px;flex-wrap:wrap}
 .kk a{width:fit-content;text-decoration:none;transition:color .18s}
 .kk a:hover,.kk summary:hover,.kk .accent{color:var(--mint)}
@@ -80,6 +74,29 @@ const styles = `
 .kk footer .links{margin:30px 0 48px}
 @media(max-width:920px){.kk .hero{grid-template-columns:1fr;gap:40px}.kk .grid3{grid-template-columns:1fr}.kk .panel p{min-height:5em}.kk .lead{max-width:60ch}.kk nav{gap:15px}}
 @media(max-width:680px){.kk .grid2{grid-template-columns:1fr}.kk header{flex-wrap:wrap}.kk nav{width:100%;justify-content:space-between;font-size:13px;gap:6px}.kk .panel{padding:18px}.kk .panel button{display:grid;grid-template-columns:24px 1fr;gap:1px 9px;padding:10px 12px}.kk button svg{grid-row:span 2}.kk small{margin-left:0;font-size:11px}.kk .links{gap:16px}.kk summary{font-size:17px;flex-wrap:wrap}.kk summary .tech{width:100%}.kk summary span:nth-child(2){width:82%}.kk details p{margin-left:0}.kk .row{flex-wrap:wrap}.kk .by{gap:7px}.kk .panel p{min-height:0}}
+
+.kk .monogram{display:grid;place-items:center;background:var(--mint);color:#08111c;border-radius:10px;width:40px;height:40px;letter-spacing:-.07em;font-weight:800}
+.kk .hero{grid-template-columns:1.38fr 1fr;gap:7%;padding:clamp(44px,5vw,82px) 0}
+.kk .shot{position:relative;isolation:isolate;margin:0 auto;width:94%;max-width:410px;aspect-ratio: .93;border-radius:32px 90px 32px 32px;box-shadow:10px 10px 0 #0c2430,11px 11px 0 #4d9e96,0 25px 85px #32c6ac18;overflow:hidden;border:1px solid #628d88;background:#122033}
+.kk .shot img{position:absolute;width:215%;max-width:none;left:-51%;top:-70%;height:auto}
+.kk .shot figcaption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:6px;background:linear-gradient(transparent,#06121ef5);padding:64px 24px 21px;font-size:14px}
+.kk .shot svg{color:var(--mint)}
+.kk .stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px 0;gap:16px;border-top:1px solid var(--line);font-weight:600;color:#d3e0ec}
+.kk .stack span{display:flex;align-items:center;gap:10px}
+.kk .stack span:before{content:'';width:7px;height:7px;background:var(--mint);transform:rotate(45deg)}
+.kk .feature{padding:clamp(22px,4vw,46px);margin:28px 0 20px;background:linear-gradient(115deg,#10322f,#0c202e);border-color:#2d625e}
+.kk .feature h3{font-size:clamp(26px,3vw,38px);margin-top:14px}
+.kk .feature p{font-size:18px;max-width:67ch;color:#d1dfe5}
+.kk .flow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:var(--mint);font:500 14px 'JetBrains Mono',monospace}
+.kk .flow b{font-weight:400;color:#7fb5ae}
+.kk .delivery{align-items:center;gap:6%}
+.kk .skillrow{display:grid;grid-template-columns:1fr 2fr;gap:20px;padding:18px 0;border-top:1px solid var(--line);color:var(--muted)}
+.kk .skillrow strong{color:#f2f7fc}
+.kk .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kk .network{margin-bottom:20px;background:linear-gradient(125deg,#10283b,#0e1928)}
+.kk .network p{max-width:76ch}
+@media(max-width:920px){.kk .delivery{grid-template-columns:1fr;gap:24px}.kk .hero h1{font-size:clamp(44px,7vw,62px)}.kk .hero .lead{font-size:16px}.kk .hero{gap:4%}.kk .shot{aspect-ratio:.8;max-width:315px}.kk .shot img{top:-58%}.kk .stack{font-size:14px}}
+@media(max-width:680px){.kk .hero{grid-template-columns:1fr;gap:32px;padding:32px 0 42px}.kk .shot{grid-row:1;width:clamp(184px,55vw,252px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #0c2630,0 0 0 6px #52988e}.kk .shot img{top:-79%}.kk .shot figcaption{display:none}.kk .hero{text-align:center}.kk .hero .links{justify-content:center}.kk .hero h1{font-size:clamp(40px,12vw,62px);margin:10px 0}.kk .hero .lead{margin:14px auto 22px}.kk .hero h3{font-size:21px}.kk .grid3,.kk .skillrow{grid-template-columns:1fr;gap:10px}.kk .flow{gap:8px;font-size:12px}.kk .stack{justify-content:center}.kk .stack .label{width:100%;text-align:center}.kk .feature p{font-size:16px}.kk .hero .label{letter-spacing:.07em}.kk nav{gap:4px}.kk header{padding:14px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;
 
@@ -91,9 +108,9 @@ export default function Index() {
     <div className="kk" id="top">
       <style>{styles}</style>
       <header className="wrap">
-        <a href="#top"><img src={portrait} alt="" /> Karan Kalra</a>
+        <a href="#top"><span className="monogram">KK</span> Karan Kalra</a>
         <nav aria-label="Portfolio">
-          <a href="#experience">Experience</a><a href="#notes">Field notes</a>
+          <a href="#experience">Experience</a><a href="#skills">Skills</a>
           <a href="#projects">Projects</a><a href="#contact" className="accent">Contact</a>
         </nav>
       </header>
@@ -101,18 +118,50 @@ export default function Index() {
         <div className="intro">
           <div className="wrap hero">
             <div>
-              <div className="label">Azure / Kubernetes / DevOps</div>
+              <div className="label">Cloud Platform Engineer</div>
               <h1>Karan Kalra<span className="accent">.</span></h1>
-              <h3>Junior Cloud Platform Engineer <span className="accent">at InvoiceCloud</span></h3>
-              <p className="lead">I take payment applications from their first build to production on Azure Kubernetes Service (AKS). I build pipelines, configure Helm releases and route traffic to the services that handle it.</p>
+              <h3>Azure infrastructure &amp; Kubernetes <span className="accent">at InvoiceCloud</span></h3>
+              <p className="lead">I build the pipelines and infrastructure that run payment applications on Azure. My work spans AKS onboarding, release automation and cloud security.</p>
               <div className="links">
                 <a className="cta" href="#experience">Explore my work <ArrowDown size={16}/></a>
                 <a href={github} aria-label="GitHub profile"><Github size={21}/></a>
                 <a href={linkedin} aria-label="LinkedIn profile"><Linkedin size={21}/></a>
               </div>
-              <div className="by muted"><MapPin size={16}/> Hyderabad, India</div>
             </div>
-            <aside className="panel" aria-label="Interactive AKS workflow">
+            <figure className="shot">
+              <img src={portrait} alt="Karan Kalra" />
+              <figcaption><MapPin size={16}/>Hyderabad, India</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div className="wrap stack"><div className="label">Core skills</div>
+          {['Azure','Terraform','AKS','Kubernetes','Ansible','Helm'].map(skill => <span key={skill}>{skill}</span>)}
+        </div>
+        <section id="experience" className="wrap">
+          <div className="label">Experience / InvoiceCloud</div>
+          <h2>Selected platform work</h2>
+          <div className="muted">Junior Cloud Platform Engineer · InvoiceCloud · May 2026 – Present</div>
+          <article className="feature">
+            <div className="label">Featured automation / Azure DevOps</div>
+            <h3>Approval-based AKS restarts</h3>
+            <p>I built a pipeline that performs rolling restarts across AKS clusters after approval. Teams can restart a workload without restarting each pod by hand.</p>
+            <div className="flow"><span>Request</span><b>→</b><span>Approval</span><b>→</b><span>Rolling restart</span></div>
+          </article>
+          <div className="grid2">
+            {work.map(([heading, text, tools], i) => {
+              const Icon = icons[i];
+              return <article key={heading}><Icon size={26}/><h3>{heading}</h3><p>{text}</p><div className="tech">{tools}</div></article>;
+            })}
+          </div>
+        </section>
+        <section className="wrap grid2 delivery">
+          <div>
+            <div className="label">Application delivery</div>
+            <h2>From build to production</h2>
+            <p>I joined the Cloud Platform team in June 2026. I onboard payment applications to Azure Kubernetes Service (AKS), including web interfaces, APIs, background workers and scheduled jobs.</p>
+            <p>Each workload needs a different release configuration. A web service needs a route to receive requests. A scheduled job needs a trigger and a schedule.</p>
+          </div>
+          <aside className="panel" aria-label="Interactive AKS workflow">
               <div className="label">Select a stage</div>
               <h3>How I onboard an app to AKS</h3>
               {stages.map(({icon: Icon, label, tools}, i) => (
@@ -122,32 +171,26 @@ export default function Index() {
               ))}
               <p id="stage-detail" aria-live="polite">{stages[stage].text}</p>
             </aside>
-          </div>
-        </div>
-        <section id="experience" className="wrap">
-          <div className="label">Experience / InvoiceCloud</div>
-          <h2>Cloud platform engineering</h2>
-          <p className="lead">I joined InvoiceCloud in May 2026 and moved to the Cloud Platform team in June. I onboard web interfaces, services, background workers and scheduled jobs to AKS. I also support teams running those workloads in production.</p>
-          <div className="grid2">
-            {work.map(([heading, text, tools], i) => {
-              const Icon = icons[i];
-              return <article key={heading}><Icon size={26}/><h3>{heading}</h3><p>{text}</p><div className="tech">{tools}</div></article>;
-            })}
-          </div>
         </section>
-        <section id="notes" className="wrap">
-          <div className="label">Field notes</div>
-          <h2>Debugging deployment failures</h2>
-          {notes.map(([tool, heading, text]) => (
-            <details key={tool}>
-              <summary><span className="tech">{tool}</span><span>{heading}</span><Plus size={20}/></summary>
-              <p>{text}</p>
-            </details>
-          ))}
+        <section id="skills" className="wrap">
+          <div className="label">Technical skills</div><h2>Tools I work with</h2>
+          {[
+            ['Cloud and automation','Microsoft Azure, Terraform, Ansible, Azure Virtual Machines, Storage, Cosmos DB'],
+            ['Containers','Kubernetes, AKS, Helm, Docker'],
+            ['Build and release','Azure DevOps, Git, GitVersion, shared pipeline templates, SonarQube'],
+            ['Networking','Virtual networks, subnets, NSGs, ASGs, DNS, kgateway, Kong'],
+            ['Security','Contrast Security, Key Vault, managed identities, RBAC, key rotation'],
+            ['Programming and data','Python, Java, SQL, PostgreSQL']
+          ].map(([name, tools]) => <div className="skillrow" key={name}><strong>{name}</strong><span>{tools}</span></div>)}
         </section>
         <section id="projects" className="wrap">
-          <div className="label">Personal projects / GitHub</div>
-          <h2>What I build outside work</h2>
+          <div className="label">Selected projects</div>
+          <h2>Cloud and application projects</h2>
+          <article className="network">
+            <Network size={26}/><h3>Azure virtual network and compute</h3>
+            <p>I created a resource group, virtual network and subnet, then deployed virtual machines with network interfaces (NICs). I grouped the interfaces using application security groups (ASGs) and configured network security groups (NSGs) to control traffic.</p>
+            <div className="tech">Azure Virtual Machines · VNet · NIC · NSG · ASG</div>
+          </article>
           <div className="grid3">
             {projects.map(([name, text, repo]) => (
               <article key={name}>
@@ -158,7 +201,7 @@ export default function Index() {
           </div>
         </section>
         <section className="wrap grid2" id="about">
-          <div><div className="label">Background</div><h2>From AI to infrastructure</h2></div>
+          <div><div className="label">Background</div><h2>Education and research</h2></div>
           <div>
             <h3>Chitkara University</h3>
             <p>Computer Science and Engineering, Artificial Intelligence specialization · Class of 2027</p>
@@ -170,7 +213,7 @@ export default function Index() {
         <div className="wrap">
           <div className="label">Contact</div>
           <h2>Let’s talk infrastructure.</h2>
-          <p>Working on AKS onboarding, Azure automation or a tricky deployment? I’d love to compare notes.</p>
+          <p>Get in touch about cloud platform engineering, Azure automation or Kubernetes.</p>
           <div className="links">
             <a href={"mailto:" + email} className="accent"><Mail size={18}/>{email}</a>
             <a href={linkedin}><Linkedin size={18}/> LinkedIn</a>
