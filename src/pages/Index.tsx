@@ -119,9 +119,8 @@ export default function Index() {
         <div className="intro">
           <div className="wrap hero">
             <div>
-              <div className="label">Cloud Platform Engineer</div>
               <h1>Karan Kalra<span className="accent">.</span></h1>
-              <h3>Azure infrastructure &amp; Kubernetes <span className="accent">at InvoiceCloud</span></h3>
+              <h3>Cloud Platform Engineer <span className="accent">at InvoiceCloud</span></h3>
               <p className="lead">I build the pipelines and infrastructure that run payment applications on Azure. My work spans AKS onboarding, release automation and cloud security.</p>
               <div className="links">
                 <a className="cta" href="#experience">Explore my work <ArrowDown size={16}/></a>
