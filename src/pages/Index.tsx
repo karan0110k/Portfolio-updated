@@ -187,6 +187,11 @@ export default function Index() {
           <div className="label">Selected projects</div>
           <h2>Cloud and application projects</h2>
           <article className="network">
+            <Network size={26}/><h3>Azure Network Baseline</h3>
+            <p>I wrote Terraform to split an Azure virtual network into management, application and data subnets. The NSG rules allow just one inbound path, from the application subnet to the data tier on PostgreSQL port 5432. Seven mock plan tests check the network rules, address ranges and optional Reader access.</p>
+            <a className="tech" href="https://github.com/karan0110k/azure-network-baseline/tree/feature/azure-network-baseline" aria-label="View Azure Network Baseline on GitHub">View Terraform code <ArrowUpRight size={16} style={{margin:0}}/></a>
+          </article>
+          <article className="network">
             <Network size={26}/><h3>Azure virtual network and compute</h3>
             <p>I created a resource group, virtual network and subnet, then deployed virtual machines with network interfaces (NICs). I grouped the interfaces using application security groups (ASGs) and configured network security groups (NSGs) to control traffic.</p>
             <div className="tech">Azure Virtual Machines · VNet · NIC · NSG · ASG</div>
