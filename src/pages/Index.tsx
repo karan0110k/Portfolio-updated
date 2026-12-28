@@ -77,10 +77,11 @@ const styles = `
 
 .kk .monogram{display:grid;place-items:center;background:var(--mint);color:#08111c;border-radius:10px;width:40px;height:40px;letter-spacing:-.07em;font-weight:800}
 .kk .hero{grid-template-columns:1.38fr 1fr;gap:7%;padding:clamp(44px,5vw,82px) 0}
-.kk .shot{position:relative;isolation:isolate;margin:0 auto;width:94%;max-width:410px;aspect-ratio: .93;border-radius:32px 90px 32px 32px;box-shadow:10px 10px 0 #0c2430,11px 11px 0 #4d9e96,0 25px 85px #32c6ac18;overflow:hidden;border:1px solid #628d88;background:#122033}
-.kk .shot img{position:absolute;width:215%;max-width:none;left:-51%;top:-70%;height:auto}
-.kk .shot figcaption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:6px;background:linear-gradient(transparent,#06121ef5);padding:64px 24px 21px;font-size:14px}
-.kk .shot svg{color:var(--mint)}
+.kk .shot{position:relative;margin:0 auto;width:92%;max-width:332px;aspect-ratio:5/6;border-radius:22px;overflow:hidden;border:1px solid #425667;box-shadow:0 22px 56px #02091066;background:#122033}
+.kk .shot img{position:absolute;width:198%;max-width:none;left:-44%;top:-57%;height:auto;filter:saturate(.48) contrast(.96)}
+.kk .shot::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 54% 58% at 50% 40%,transparent 34%,#07172630 72%,#07172685 110%);pointer-events:none}
+.kk .place{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px;margin-top:22px}
+.kk .place svg{color:var(--mint)}
 .kk .stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px 0;gap:16px;border-top:1px solid var(--line);font-weight:600;color:#d3e0ec}
 .kk .stack span{display:flex;align-items:center;gap:10px}
 .kk .stack span:before{content:'';width:7px;height:7px;background:var(--mint);transform:rotate(45deg)}
@@ -95,8 +96,8 @@ const styles = `
 .kk .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kk .network{margin-bottom:20px;background:linear-gradient(125deg,#10283b,#0e1928)}
 .kk .network p{max-width:76ch}
-@media(max-width:920px){.kk .delivery{grid-template-columns:1fr;gap:24px}.kk .hero h1{font-size:clamp(44px,7vw,62px)}.kk .hero .lead{font-size:16px}.kk .hero{gap:4%}.kk .shot{aspect-ratio:.8;max-width:315px}.kk .shot img{top:-58%}.kk .stack{font-size:14px}}
-@media(max-width:680px){.kk .hero{grid-template-columns:1fr;gap:32px;padding:32px 0 42px}.kk .shot{grid-row:1;width:clamp(184px,55vw,252px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #0c2630,0 0 0 6px #52988e}.kk .shot img{top:-79%}.kk .shot figcaption{display:none}.kk .hero{text-align:center}.kk .hero .links{justify-content:center}.kk .hero h1{font-size:clamp(40px,12vw,62px);margin:10px 0}.kk .hero .lead{margin:14px auto 22px}.kk .hero h3{font-size:21px}.kk .grid3,.kk .skillrow{grid-template-columns:1fr;gap:10px}.kk .flow{gap:8px;font-size:12px}.kk .stack{justify-content:center}.kk .stack .label{width:100%;text-align:center}.kk .feature p{font-size:16px}.kk .hero .label{letter-spacing:.07em}.kk nav{gap:4px}.kk header{padding:14px 0}}
+@media(max-width:920px){.kk .delivery{grid-template-columns:1fr;gap:24px}.kk .hero h1{font-size:clamp(44px,7vw,62px)}.kk .hero .lead{font-size:16px}.kk .hero{gap:4%}.kk .shot{width:100%}.kk .stack{font-size:14px}}
+@media(max-width:680px){.kk .hero{grid-template-columns:1fr;gap:32px;padding:32px 0 42px}.kk .shot{grid-row:1;width:clamp(200px,56vw,258px);aspect-ratio:1;border-radius:22px}.kk .shot img{top:-73%;width:206%;left:-47%}.kk .place{justify-content:center;margin-top:16px}.kk .hero{text-align:center}.kk .hero .links{justify-content:center}.kk .hero h1{font-size:clamp(40px,12vw,62px);margin:10px 0}.kk .hero .lead{margin:14px auto 22px}.kk .hero h3{font-size:21px}.kk .grid3,.kk .skillrow{grid-template-columns:1fr;gap:10px}.kk .flow{gap:8px;font-size:12px}.kk .stack{justify-content:center}.kk .stack .label{width:100%;text-align:center}.kk .feature p{font-size:16px}.kk .hero .label{letter-spacing:.07em}.kk nav{gap:4px}.kk header{padding:14px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;
 
@@ -127,10 +128,10 @@ export default function Index() {
                 <a href={github} aria-label="GitHub profile"><Github size={21}/></a>
                 <a href={linkedin} aria-label="LinkedIn profile"><Linkedin size={21}/></a>
               </div>
+              <div className="place"><MapPin size={16}/>Hyderabad, India</div>
             </div>
             <figure className="shot">
               <img src={portrait} alt="Karan Kalra" />
-              <figcaption><MapPin size={16}/>Hyderabad, India</figcaption>
             </figure>
           </div>
         </div>
