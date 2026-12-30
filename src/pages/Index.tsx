@@ -217,7 +217,17 @@ export default function Index() {
           <div>
             <h3>Chitkara University</h3>
             <p>Computer Science and Engineering, Artificial Intelligence specialization · Class of 2027</p>
-            <p>My earlier work included a data analytics internship at Unified Mentor and research on privacy in healthcare machine learning. Today I focus on how teams ship and operate the applications they build.</p>
+            <div className="tech">CGPA 9.39/10 · Through semester 6</div>
+            <details style={{marginTop:12}}>
+              <summary style={{cursor:"pointer"}}>Semester grades (SGPA)</summary>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(3, 1fr)",gap:10,marginTop:12}}>
+                {["9.46","9.05","9.63","9.14","9.16","10.00"].map((score,i)=>(
+                  <div key={i} style={{padding:12,border:"1px solid var(--line)",borderRadius:10}}><small>Sem {i+1}</small><div className="tech">{score}</div></div>
+                ))}
+              </div>
+            </details>
+            <p>I completed Deloitte Australia’s Data Analytics Job Simulation through Forage in June 2025, working on data analysis and forensic technology tasks.</p>
+            <p>My research on privacy in healthcare machine learning was published by CRC Press.</p>
           </div>
         </section>
       </main>
