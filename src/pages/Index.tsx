@@ -188,9 +188,9 @@ export default function Index() {
           <h2>Cloud and application projects</h2>
           <article className="network" style={{background:"linear-gradient(120deg,#172746,#101a2d)",borderColor:"#35476d"}}>
             <Layers size={26}/><h3>KubeOps Dashboard</h3>
-            <p>I built KubeOps to review Kubernetes changes before they reach a cluster. It shows pod logs, events and replica readiness, and flags requests when a deployment changes during review. GitHub Actions tests restarts, scaling and rollbacks on a temporary Kind cluster.</p>
+            <p>I built KubeOps to review deployment changes and catch stale requests before approval. GitHub Actions tests restarts, scaling and rollbacks on a temporary Kind cluster. The dashboard shows how CPU, memory and pod readiness changed as a service scaled from two replicas to four and back.</p>
             <div className="links">
-              <a className="tech" href="https://karan0110k.github.io/kubeops-dashboard/">Try the simulated dashboard <ArrowUpRight size={16} style={{margin:0}}/></a>
+              <a className="tech" href="https://karan0110k.github.io/kubeops-dashboard/">Explore the Kubernetes snapshot <ArrowUpRight size={16} style={{margin:0}}/></a>
               <a className="tech" href="https://github.com/karan0110k/kubeops-dashboard">View source <ArrowUpRight size={16} style={{margin:0}}/></a>
               <a className="tech" href="https://github.com/karan0110k/kubeops-dashboard/actions/workflows/lab.yml">Kubernetes tests <ArrowUpRight size={16} style={{margin:0}}/></a>
             </div>
