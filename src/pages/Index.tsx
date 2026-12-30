@@ -48,6 +48,9 @@ const styles = `
 .kk .lead{font-size:clamp(17px,1.5vw,20px);margin:24px 0 30px;max-width:48ch}
 .kk .cta{background:var(--mint);color:#071d22;border-radius:8px;padding:13px 18px;font-weight:700}
 .kk .cta:hover{background:#bafbe9;color:#071d22}
+.kk .scores,.kk .grades{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.kk .scores strong{font-size:clamp(25px,3vw,36px);color:var(--mint);letter-spacing:-.04em}
+.kk .grades{margin-top:14px;grid-template-columns:repeat(3,1fr);color:white}
 .kk .panel{padding:26px;border:1px solid #33465b;border-radius:20px;background:#0d1928;box-shadow:0 24px 50px #0003}
 .kk .panel h3{margin:8px 0 22px}
 .kk .panel button{width:100%;position:relative;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:#101f30;font-weight:600;text-align:left}
@@ -138,8 +141,8 @@ export default function Index() {
           {['Azure','Terraform','AKS','Kubernetes','Ansible','Helm'].map(skill => <span key={skill}>{skill}</span>)}
         </div>
         <section id="experience" className="wrap">
-          <div className="label">Experience / InvoiceCloud</div>
-          <h2>Selected platform work</h2>
+          <div className="label">Experience</div>
+          <h2>Professional experience</h2>
           <div className="muted">Junior Cloud Platform Engineer · InvoiceCloud · May 2026 – Present</div>
           <article className="feature">
             <div className="label">Featured automation / Azure DevOps</div>
@@ -153,6 +156,11 @@ export default function Index() {
               return <article key={heading}><Icon size={26}/><h3>{heading}</h3><p>{text}</p><div className="tech">{tools}</div></article>;
             })}
           </div>
+          <article style={{marginTop:20}}>
+            <div className="label">Virtual job simulation · Forage · June 2025</div>
+            <h3 style={{marginTop:14}}>Deloitte Australia · Data Analytics</h3>
+            <p style={{marginBottom:0}}>Completed a virtual case study covering data analysis and forensic technology.</p>
+          </article>
         </section>
         <section className="wrap grid2 delivery">
           <div>
@@ -212,22 +220,29 @@ export default function Index() {
             ))}
           </div>
         </section>
-        <section className="wrap grid2" id="about">
-          <div><div className="label">Background</div><h2>Education and research</h2></div>
-          <div>
-            <h3>Chitkara University</h3>
-            <p>Computer Science and Engineering, Artificial Intelligence specialization · Class of 2027</p>
-            <div className="tech">CGPA 9.39/10 · Through semester 6</div>
-            <details style={{marginTop:12}}>
-              <summary style={{cursor:"pointer"}}>Semester grades (SGPA)</summary>
-              <div style={{display:"grid",gridTemplateColumns:"repeat(3, 1fr)",gap:10,marginTop:12}}>
-                {["9.46","9.05","9.63","9.14","9.16","10.00"].map((score,i)=>(
-                  <div key={i} style={{padding:12,border:"1px solid var(--line)",borderRadius:10}}><small>Sem {i+1}</small><div className="tech">{score}</div></div>
-                ))}
+        <section className="wrap" id="about">
+          <div className="label">Academic background</div>
+          <h2>Education and research</h2>
+          <div className="grid2">
+            <article>
+              <div className="label">2023 – 2027 · Punjab, India</div>
+              <h3 style={{marginTop:16}}>Chitkara University</h3>
+              <p>B.E. in Computer Science and Engineering<br/>Specialization in Artificial Intelligence</p>
+              <div className="scores">
+                <div><strong>9.39</strong> / 10<div className="muted">Overall CGPA</div></div>
+                <div><strong>10.00</strong> / 10<div className="muted">Semester 6 SGPA</div></div>
               </div>
-            </details>
-            <p>I completed Deloitte Australia’s Data Analytics Job Simulation through Forage in June 2025, working on data analysis and forensic technology tasks.</p>
-            <p>My research on privacy in healthcare machine learning was published by CRC Press.</p>
+              <details style={{marginTop:16}}><summary className="tech" style={{cursor:"pointer"}}>All semester grades</summary>
+                <div className="grades">{["9.46","9.05","9.63","9.14","9.16","10.00"].map((s,i)=><div key={i}><small>Sem {i+1}</small><div>{s}</div></div>)}</div>
+              </details>
+            </article>
+            <article style={{background:"linear-gradient(125deg,#10283b,#0e1928)"}}>
+              <div className="label">Published research</div>
+              <ShieldCheck size={36} style={{margin:"24px 0 16px"}}/>
+              <h3>Privacy in healthcare machine learning</h3>
+              <p>My research explores how machine learning models can use healthcare data while protecting sensitive patient information.</p>
+              <div className="tech">Data privacy · Machine learning</div>
+            </article>
           </div>
         </section>
       </main>
